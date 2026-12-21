@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY STEP! ♡ Dress Up</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Meiryo",sans-serif;
+ color:#765d83;
+ background:linear-gradient(135deg,#fff0f8,#eee5ff,#e5f7ff);
+}
+.app{max-width:1100px;margin:auto;padding:15px}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
+}
+.logo{font-size:25px;font-weight:900;color:#a17bb5}
+.points{
+ background:white;border-radius:30px;
+ padding:12px 18px;color:#c5a354;font-weight:bold;
+}
+nav{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:7px;background:#ffffffd9;
+ padding:7px;border-radius:18px;margin-bottom:15px;
+}
+nav button{
+ border:0;background:transparent;
+ padding:13px 5px;border-radius:13px;
+ color:#927ba0;font-weight:bold;cursor:pointer;
+}
+nav button.active{background:#eddef8;color:#956eaa}
+.page{display:none}
+.page.active{display:block}
+.main{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.card{
+ background:#ffffffdf;
+ border:2px solid white;
+ border-radius:22px;
+ padding:16px;
+ margin-bottom:12px;
+ box-shadow:0 5px 18px #a58cb51a;
+}
+.title{font-weight:900;color:#9876a8;margin-bottom:12px}
+.stage{
+ height:530px;
+ position:relative;
+ overflow:hidden;
+ border:5px solid white;
+ border-radius:25px;
+ background:linear-gradient(145deg,#f5d8ee,#dcd0fa,#c9eefa);
+ display:flex;align-items:center;justify-content:center;
+}
+.stage:after{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #ffffffa0;border-radius:18px;
+ pointer-events:none;
+}
+.stageTitle{
+ position:absolute;top:18px;left:18px;
+ z-index:5;color:white;font-weight:bold;
+ text-shadow:0 1px 5px #9578a7;
+}
+.character{
+ height:84%;max-width:90%;
+ object-fit:contain;position:relative;z-index:1;
+ pointer-events:none;user-select:none;
+}
+.accessoryLayer{
+ position:absolute;inset:0;z-index:3;
+}
+.accessory{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ cursor:grab;
+ touch-action:none;
+ user-select:none;
+ line-height:1;
+}
+.accessory.selected{
+ outline:2px dashed white;
+ background:#ffffff55;
+ border-radius:8px;
+}
+.nameTag{
+ position:absolute;bottom:12px;left:50%;
+ transform:translateX(-50%);
+ background:white;border-radius:30px;
+ padding:10px 22px;font-weight:bold;
+ white-space:nowrap;z-index:5;
+}
+.big{font-size:35px;font-weight:900;color:#80b7c7}
+.gold{color:#d0ad61}
+.muted{font-size:12px;color:#aa9bb3}
+input[type=number]{
+ width:100%;padding:12px;
+ border:1px solid #eadfed;
+ border-radius:12px;
+ color:#765d83;
+}
+button{cursor:pointer}
+.primary{
+ border:0;border-radius:12px;
+ background:#9bcde0;color:white;
+ font-weight:bold;padding:12px 15px;
+}
+.soft{
+ border:0;border-radius:12px;
+ background:#f2e8f8;color:#9576a5;
+ padding:9px 12px;font-weight:bold;
+}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.progress{
+ height:10px;background:#f1eaf2;
+ border-radius:20px;overflow:hidden;margin-top:10px;
+}
+.progress div{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#f3b9d7,#c6b5ee);
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:white;border-radius:17px;padding:13px}
+.stat strong{display:block;font-size:25px;color:#80b7c7}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.item{
+ background:white;border:1px solid #f0e6f2;
+ border-radius:14px;padding:8px;text-align:center;
+}
+.item img{
+ width:100%;height:120px;
+ object-fit:contain;background:#faf6fc;
+ border-radius:10px;
+}
+.item strong{display:block;font-size:12px;margin:7px 0}
+.item small{font-size:10px;color:#aa9bb3}
+.item button{
+ width:100%;margin-top:7px;border:0;
+ background:#eee2f5;color:#8e6ca2;
+ border-radius:9px;padding:8px;font-weight:bold;
+ font-size:11px;
+}
+.item button:disabled{background:#e8f3eb;color:#76a17e}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{
+ border:0;border-radius:20px;
+ background:#f7f0fa;color:#977ca7;
+ padding:9px 14px;font-weight:bold;
+}
+.tabs button.active{background:#a98abc;color:white}
+.emojiGrid{
+ display:grid;grid-template-columns:repeat(6,1fr);gap:7px;
+}
+.emojiBtn{
+ border:1px solid #f0e5f3;
+ background:white;border-radius:12px;
+ height:48px;font-size:25px;
+}
+.status{font-size:12px;color:#987fa6;margin-top:10px}
+@media(max-width:700px){
+ .main{grid-template-columns:1fr}
+ .stage{height:460px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">MY STEP! ♡</div>
+ <div class="points">⭐ <span id="pointsTop">0</span> P</div>
+</header>
+
+<nav>
+ <button class="active" data-page="home">🏠 ホーム</button>
+ <button data-page="shop">🛍️ ショップ</button>
+ <button data-page="dress">🎀 着せ替え</button>
+ <button data-page="share">💌 共有</button>
+</nav>
+
+<!-- ホーム -->
+<section class="page active" id="home">
+ <div class="main">
+  <div>
+   <div class="stage">
+    <div class="stageTitle">MY LITTLE AVATAR</div>
+    <img id="homeCharacter" class="character">
+    <div id="homeAccessories" class="accessoryLayer"></div>
+    <div class="nameTag">MY CHARACTER ♡</div>
+   </div>
+   <div class="stats" style="margin-top:10px">
+    <div class="stat">
+     <span class="muted">👟 今日の歩数（毎日0時にリセット）</span>
+     <strong id="stepsTotal">0</strong>
+     <span class="muted">歩</span>
+    </div>
+    <div class="stat">
+     <span class="muted">⭐ 所持ポイント</span>
+     <strong id="pointsTotal">0</strong>
+     <span class="muted">P</span>
+    </div>
+   </div>
+  </div>
+
+  <div>
+   <div class="card">
+    <div class="title">🌷 今日の目標</div>
+    <div class="muted" id="goalText">あと5,000歩で目標達成！</div>
+    <div class="progress"><div id="goalBar"></div></div>
+   </div>
+
+   <div class="card">
+    <div class="title">👟 歩数を記録しよう</div>
+    <p class="muted">歩いた歩数を入力してポイントをゲット！</p>
+    <div class="row">
+     <input id="stepInput" type="number" min="1" placeholder="歩数を入力">
+     <button class="primary" id="addSteps">追加する</button>
+    </div>
+    <div class="tools" style="margin-top:10px">
+     <button class="soft" data-add="100">+100</button>
+     <button class="soft" data-add="500">+500</button>
+     <button class="soft" data-add="1000">+1000</button>
+    </div>
+    <div class="status" id="stepStatus">1歩＝1ポイント</div>
+   </div>
+
+   <div class="card">
+    <div class="title">💗 今日のメッセージ</div>
+    <p class="muted">歩いてポイントを集めて、お気に入りのコーデを見つけよう！</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ショップ -->
+<section class="page" id="shop">
+ <div class="card">
+  <div class="title">🛍️ MY SHOP</div>
+  <p class="muted">ポイントを使って好きなアイテムを購入しよう！</p>
+  <div class="tabs">
+   <button class="active" data-shop="characters">👗 キャラクター・衣装</button>
+   <button data-shop="accessories">✨ アクセサリー</button>
+  </div>
+  <div class="grid" id="shopGrid"></div>
+  <div class="status" id="shopStatus"></div>
+ </div>
+</section>
+
+<!-- 着せ替え -->
+<section class="page" id="dress">
+ <div class="main">
+  <div>
+   <div class="stage">
+    <div class="stageTitle">DRESS UP ROOM</div>
+    <img id="dressCharacter" class="character">
+    <div id="dressAccessories" class="accessoryLayer"></div>
+    <div class="nameTag">MY CHARACTER ♡</div>
+   </div>
+  </div>
+
+  <div>
+   <div class="card">
+    <div class="title">👗 持っている衣装</div>
+    <div class="grid" id="wardrobe"></div>
+   </div>
+
+   <div class="card">
+    <div class="title">🎀 アクセサリー</div>
+    <p class="muted">絵文字をタップして追加。追加した絵文字はドラッグで動かせます。</p>
+    <div class="emojiGrid" id="ownedAccessories"></div>
+   </div>
+
+   <div class="card">
+    <div class="title">選択中のアクセサリー</div>
+    <p class="muted" id="selectedInfo">アクセサリーを追加してね。</p>
+    <input type="range" id="sizeRange" min="20" max="100" value="42" style="width:100%">
+    <div class="row" style="margin-top:10px">
+     <button class="soft" id="removeAccessory">選択したものを外す</button>
+     <button class="soft" id="clearAccessories">全部外す</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 共有 -->
+<section class="page" id="share">
+ <div class="card">
+  <div class="title">💌 作品を共有しよう</div>
+  <p class="muted">ポイント、購入したアイテム、着せ替えの状態をファイルに保存できます。</p>
+  <button class="primary" id="exportBtn">作品を書き出す</button>
+  <br><br>
+  <label class="primary">
+   友達の作品を読み込む
+   <input type="file" id="importFile" accept=".json" hidden>
+  </label>
+  <p class="muted">読み込みを行うと、現在の端末データが置き換わります。キャラクター画像は共有ファイルに含まれません。MY_STEPSフォルダ直下に同じ画像ファイルを用意してください。</p>
+  <div class="status" id="shareStatus"></div>
+ </div>
+</section>
+
+</div>
